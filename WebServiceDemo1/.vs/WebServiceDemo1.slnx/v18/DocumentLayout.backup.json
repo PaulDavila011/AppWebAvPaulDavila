@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\WebAvanzadas\\source\\repos\\AppWebAvPaulDavila\\WebServiceDemo1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FE9A18A0-1B35-4D50-B3BA-C5F2A176CAAB}|WebServiceDemo1\\WebServiceDemo1.csproj|c:\\users\\webavanzadas\\source\\repos\\appwebavpauldavila\\webservicedemo1\\webservicedemo1\\webservice1.asmx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FE9A18A0-1B35-4D50-B3BA-C5F2A176CAAB}|WebServiceDemo1\\WebServiceDemo1.csproj|solutionrelative:webservicedemo1\\webservice1.asmx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WebService1.asmx.cs",
+              "DocumentMoniker": "C:\\Users\\WebAvanzadas\\source\\repos\\AppWebAvPaulDavila\\WebServiceDemo1\\WebServiceDemo1\\WebService1.asmx.cs",
+              "RelativeDocumentMoniker": "WebServiceDemo1\\WebService1.asmx.cs",
+              "ToolTip": "C:\\Users\\WebAvanzadas\\source\\repos\\AppWebAvPaulDavila\\WebServiceDemo1\\WebServiceDemo1\\WebService1.asmx.cs",
+              "RelativeToolTip": "WebServiceDemo1\\WebService1.asmx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T22:27:53.74Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
