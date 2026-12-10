@@ -10,6 +10,7 @@
       <BuildDependency Project="WebServicePoliMusicV4/WebServicePoliMusicV4.csproj" />
     </Project>
     <Project Path="WebServicePoliMusicV4/WebServicePoliMusicV4.csproj" Id="9c6e83ff-6593-43dc-9bce-637ed22c2a3a" />
+    <Project Path="WebApiPoliMusicRestXMLV4/WebApiPoliMusicRestXMLV4.csproj" Id="5b1d3c52-7a0e-4a52-8d5e-0c9a6b2a4f11" />
   </Folder>
   <Project Path="WebAppPoliMusicV2/WebAppPoliMusicV2.csproj" Id="f19cf956-2117-4e43-8f85-c3c8dbc4529a" />
 </Solution>

@@ -14,6 +14,12 @@ namespace WebAppPoliMusicV4
     public partial class Song
     {
 
+        /// <summary>Control lblErrorRest.</summary>
+        protected global::System.Web.UI.WebControls.Label lblErrorRest;
+
+        /// <summary>Control gridViewSongRestXml.</summary>
+        protected global::System.Web.UI.WebControls.GridView gridViewSongRestXml;
+
         /// <summary>
         /// Control lblError.
         /// </summary>

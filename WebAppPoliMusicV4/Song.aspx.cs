@@ -1,5 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using WebAppPoliMusicV4.Models;
 using System.Data;
 using System.Linq;
 using System.Web;
@@ -14,6 +20,7 @@ namespace WebAppPoliMusicV4
         {
             if (!IsPostBack)
             {
+                RegisterAsyncTask(new PageAsyncTask(LoadSongsRestXml));
                 try
                 {
                     BindData();
@@ -29,6 +36,30 @@ namespace WebAppPoliMusicV4
                 {
                     ShowError("Error al consumir el servicio web: " + ex.Message);
                 }
+            }
+        }
+        private async Task LoadSongsRestXml()
+        {
+            string apiSongUrl = ConfigurationManager.AppSettings["ApiSongUrl"];
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    HttpResponseMessage response = await client.GetAsync(apiSongUrl);
+                    response.EnsureSuccessStatusCode();
+
+                    string json = await response.Content.ReadAsStringAsync();
+                    var songs = JsonConvert.DeserializeObject<List<SongModel>>(json);
+
+                    gridViewSongRestXml.DataSource = songs;
+                    gridViewSongRestXml.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                lblErrorRest.Visible = true;
+                lblErrorRest.Text = Server.HtmlEncode("Error al consumir el servicio REST (" + apiSongUrl + "): " + ex.Message);
             }
         }
         private void BindData()

@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - PoliMusic PaulDavila</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; }
+        nav { background: #212529; padding: 14px 40px; }
+        nav a { color: #adb5bd; text-decoration: none; margin-right: 18px; }
+        nav a.brand { color: #fff; font-size: 1.25rem; margin-right: 28px; }
+    </style>
+    @RenderSection("scripts", required: false)
+</head>
+<body>
+    <nav>
+        <a class="brand" href="@Url.Content("~/")">PoliMusic PaulDavila</a>
+        <a href="@Url.Content("~/")">Inicio</a>
+        <a href="@Url.Action("Index", "Help", new { area = "HelpPage" })">API</a>
+    </nav>
+    <div style="padding: 0 40px;">@RenderBody()</div>
+</body>
+</html>
