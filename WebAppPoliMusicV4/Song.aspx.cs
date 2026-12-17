@@ -20,32 +20,19 @@ namespace WebAppPoliMusicV4
         {
             if (!IsPostBack)
             {
-                RegisterAsyncTask(new PageAsyncTask(LoadSongsRestXml));
-                try
-                {
-                    BindData();
-                    BindDataSet();
-                }
-                catch (System.ServiceModel.EndpointNotFoundException)
-                {
-                    ShowError("No hay ningún servicio escuchando en http://localhost:62739/WebServiceSong.asmx. "
-                        + "Inicia también el proyecto WebServicePoliMusicV4 (Solution > Configure Startup Projects > "
-                        + "Multiple startup projects) y recarga esta página.");
-                }
-                catch (Exception ex)
-                {
-                    ShowError("Error al consumir el servicio web: " + ex.Message);
-                }
+                BindData();
+                BindDataSet();
+                LoadSongsRestXml();
             }
         }
-        private async Task LoadSongsRestXml()
+
+        private async void LoadSongsRestXml()
         {
-            string apiSongUrl = ConfigurationManager.AppSettings["ApiSongUrl"];
-            try
+            string apiSongUrl = ConfigurationManager.AppSettings["ApiSongUrl"].ToString();
+            using (HttpClient client = new HttpClient())
             {
-                using (HttpClient client = new HttpClient())
+                try
                 {
-                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                     HttpResponseMessage response = await client.GetAsync(apiSongUrl);
                     response.EnsureSuccessStatusCode();
 
@@ -55,13 +42,14 @@ namespace WebAppPoliMusicV4
                     gridViewSongRestXml.DataSource = songs;
                     gridViewSongRestXml.DataBind();
                 }
-            }
-            catch (Exception ex)
-            {
-                lblErrorRest.Visible = true;
-                lblErrorRest.Text = Server.HtmlEncode("Error al consumir el servicio REST (" + apiSongUrl + "): " + ex.Message);
+                catch (Exception ex)
+                {
+                    // Log or handle error
+                    Response.Write("<script>alert('Error: " + ex.Message + "');</script>");
+                }
             }
         }
+
         private void BindData()
         {
             ServiceReferenceSong.Song[] songs = new ServiceReferenceSong.WebServiceSongSoapClient().Read();
@@ -80,13 +68,8 @@ namespace WebAppPoliMusicV4
                 gridViewSong1.DataBind();
             }
         }
-
-        private void ShowError(string message)
-        {
-            lblError.Visible = true;
-            lblError.Text = Server.HtmlEncode(message);
-        }
     }
+
 
 
 }
